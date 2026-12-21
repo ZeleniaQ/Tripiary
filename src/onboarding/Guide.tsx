@@ -83,13 +83,13 @@ export function Guide({ finish }: { finish: () => void }) {
             <i key={i} className={step >= i ? "on" : ""} />
           ))}
         </div>
-        <small>{t("新手练习 · 不会保存", "Practice · Nothing is saved")}</small>
+        <small>{t("新手引导", "Practice · Nothing is saved")}</small>
         {step === 0 && (
           <>
-            <h2>{t("你的旅程，从一个点开始", "Start with a place")}</h2>
+            <h2>{t("旅程 从一个点开始", "Start with a place")}</h2>
             <p>
               {t(
-                "这张练习地图上已经点亮了上海、东京和曼谷。一起去北京，试着留下第一枚足迹。",
+                "这张引导地图上已经点亮了上海、东京和曼谷。一起去北京，留下你的第一枚足迹。",
                 "Shanghai, Tokyo and Bangkok are already lit up. Try adding Beijing and a journal entry.",
               )}
             </p>
@@ -114,8 +114,8 @@ export function Guide({ finish }: { finish: () => void }) {
             <h2>{t("北京 · 中国", "Beijing · China")}</h2>
             <p>
               {t(
-                "选第一次到访的年月。忘了具体哪天也没关系。",
-                "Choose the month and year of your first visit. The day is optional.",
+                "选择到访时间",
+                "Select the visit time.",
               )}
             </p>
             <VisitDate value={day} max={today} onChange={setDay} t={t} />
@@ -136,14 +136,14 @@ export function Guide({ finish }: { finish: () => void }) {
             <h2>{t("给北京写篇游记", "Write about Beijing")}</h2>
             <p>
               {t(
-                "以后点开亮起的地方，就能写多篇游记，首次打卡日期会保留。",
-                "Reopen any visited place to add more entries without changing your first visit.",
+                "每到到访一个新地点，就可以为这个地点添加游记。",
+                "Whenever you visit a new place, you can add journals for that place.",
               )}
             </p>
             <textarea
               maxLength={240}
               value={note}
-              placeholder={t("还记得那天的什么细节？", "What do you remember?")}
+              placeholder={t("随意写点什么？", "Write something?")}
               onChange={(e) => write(e.target.value)}
             />
             <button
@@ -165,7 +165,7 @@ export function Guide({ finish }: { finish: () => void }) {
             <blockquote>{note}</blockquote>
             <p>
               {t(
-                "练习完成。进入自己的地图后，拖动地球，点击国家或搜索地点开始记录。",
+                "引导结束。进入自己的地图后，拖动地球，点击国家或搜索地点开始记录。",
                 "Drag the globe and select a country, or search for a place on your own map.",
               )}
             </p>

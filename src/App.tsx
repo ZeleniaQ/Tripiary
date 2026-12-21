@@ -107,16 +107,36 @@ const norm = (s: string) =>
 const Account = cloud ? CloudAccount : LocalAccount;
 export default function App() {
   const resume = useRef<City | null>(null);
-  const [guide, showGuide] = useState(true);
+  const [guide, showGuide] = useState(false);
+  const guideKey = "tripiary.guide.seen";
+  function dismissGuide() {
+    showGuide(false);
+    try {
+      localStorage.setItem(guideKey, "1");
+    } catch {
+      // Browsing can continue even if the preference cannot be saved.
+    }
+  }
   const [session, change] = useState<User | null | undefined>();
   const [ready, setReady] = useState(false);
   useEffect(() => {
     api<User | null>("session")
-      .then(change)
+      .then((account) => {
+        change(account);
+        if (account) {
+          dismissGuide();
+        } else {
+          try {
+            showGuide(localStorage.getItem(guideKey) !== "1");
+          } catch {
+            showGuide(true);
+          }
+        }
+      })
       .catch(() => change(undefined))
       .finally(() => setReady(true));
   }, []);
-  if (guide) return <Guide finish={() => showGuide(false)} />;
+  if (ready && guide) return <Guide finish={dismissGuide} />;
   if (!ready) return <main className="veil">Tripiary…</main>;
   return (
     <JournalMap
