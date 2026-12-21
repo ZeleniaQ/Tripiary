@@ -1,105 +1,74 @@
-# Tripiary
+<p align="center">
+  <a href="https://tripiary.yadiqi2.workers.dev"><img src="public/favicon.svg" width="84" alt="Tripiary globe logo"></a>
+</p>
 
-**A travel journal you can explore on a globe.**
+<h1 align="center">Tripiary</h1>
 
-Spin the globe, choose a country, and drop a pin to light up a region. A place holds one first-visit date and as many journal entries as you like. If all you remember is the month, leave the day blank.
+<p align="center"><strong>A travel journal you can explore on a globe.</strong></p>
 
-## Try it locally
+<p align="center"><a href="https://tripiary.yadiqi2.workers.dev"><strong>Explore Tripiary — Live Demo</strong></a></p>
 
-Use Node.js 24 and npm. Run these commands in the repository root.
+Tripiary is an interactive travel atlas and personal journal that lets you explore the world, map your travels, and preserve memories by place and date.
 
-```sh
+**236 country and territory maps · 8,342 travel regions · English and Simplified Chinese**
+
+## Features
+
+- Interactive globe with regional maps, zoom, and day/night themes.
+- Travel check-ins, first-visit dates, and personalized travel statistics.
+- Multiple journal entries per region, organized by date or location.
+- Bilingual geographic search and city aliases.
+- Cloud accounts with passkey authentication and persistent travel records.
+- Personal data export in JSON format.
+
+Photo uploads are available in local mode; cloud photo storage is not yet enabled.
+
+## Technology Stack
+
+| Layer | Technology |
+| --- | --- |
+| Frontend | React, TypeScript, Vite |
+| Geographic rendering | Canvas 2D, orthographic projection, vector geometry |
+| Cloud backend | Cloudflare Workers, D1, WebAuthn |
+| Local backend | Node.js, SQLite |
+| Deployment | GitHub, Cloudflare Workers |
+
+## Local Development
+
+Requires Node.js 24 and npm.
+
+```bash
 npm ci
 npm run dev
 ```
 
-Open [localhost:5173](http://localhost:5173). Each page load starts a short practice session. Visit Beijing, choose a date, and preview a journal entry, or select **Skip** at any time. Practice entries live only in memory.
+Open [localhost:5173](http://localhost:5173). Local accounts use SQLite; the public site uses D1. Guest sessions are temporary. Local and cloud accounts are separate.
 
-Switch to English with the language button. Open the profile icon. In **Settings**, choose **Create a local account** or keep using the guest map. No external map keys, email provider, or hosted database are required.
+```bash
+npm test
+npm run typecheck
+npm run build
+```
 
-## Features
+Production deployments are triggered by pushes to `main`. For a fork, configure your own D1 database and Cloudflare deployment settings before deploying.
 
-- Rotate the globe, zoom with a wheel or pinch gesture, and select a country to open its regional map. Switch between day and night themes.
-- Search in English or Simplified Chinese. Supported city aliases lead to the corresponding travel region.
-- Track distinct places, countries or territories, and continents. Reopen a highlighted region to write a note. Local mode also supports photos.
-- Browse the journal by date or visited place. Each entry has a location and an independent date.
-- Export a personal JSON archive with available photos from Settings. Keep this private. The app currently has no import screen.
+## Project Structure
 
-## Where data lives
-
-| Mode | Storage | Scope |
-| --- | --- | --- |
-| Practice | React state | Discarded on exit or reload |
-| Guest | Page memory for new visits, notes and photos | Until reload, closing the page or signing in |
-| Cloud account | Cloudflare D1 | Visits and text entries available after sign-in on the same site |
-| Local account | SQLite in `~/.tripiary/journal.sqlite` | Log in from browsers using the same local service |
-
-When you select an unvisited region as a guest, you can sign in and resume at the same destination or continue temporarily. Export before leaving if you want a copy. Changes made as a guest are temporary, including edits to legacy records. Previously saved guest records remain available in their original browser and origin.
-
-In local mode, new usernames accept 1–20 characters including letters, digits and symbols without whitespace. Logins are case insensitive. New passwords accept 6–30 characters. Use a long, unique password. Existing v0.5 credentials still work.
-
-Local accounts support registration, sign-in, display names, password changes, and sign-out. Passwords use salted scrypt hashes. Sessions expire after seven days. Changing a password ends existing sessions. There is no password recovery service yet. Journal content and photos are stored unencrypted on disk. Keep database backups private and stop the server before copying the database.
-
-## Deploy to Cloudflare Workers
-
-The production build serves the map and the account API on one HTTPS origin. GitHub stores source code. A Cloudflare D1 database stores account identifiers, passkey public keys, sessions and journals. No R2 bucket is needed. The cloud editor requires text and disables photo uploads. Local SQLite accounts and their photos stay on the original computer.
-
-1. Use Node 24 and run `npm ci`. To test against disposable local D1 storage, run `npm run preview:cloud` and open the localhost URL. Local Worker state lives in `.wrangler/`.
-2. Check the D1 binding in `wrangler.jsonc`. This repository targets `tripiary-db`. For a fork, create your own D1 database and replace the database ID. Never commit tokens or database exports.
-3. In Cloudflare Workers & Pages, import the GitHub repository as a Worker named `tripiary`. Select `main`, use the repository root, set `NODE_VERSION=24`, and disable preview builds. Set the build command to `npm run build:cloud` and the deploy command to `npm run deploy:cloud`. The deployment token needs permission to deploy the Worker and apply D1 migrations.
-4. Deploy. Each production deployment applies pending SQL migrations before publishing. The first migration creates empty tables. Use the stable workers.dev URL for registration. Subsequent pushes to main trigger deployments.
-
-For a manual deployment from the repository root, run `npx wrangler login`, then `npm run build:cloud && npm run deploy:cloud`. This writes to the remote database and publishes the Worker. For a bundle check only, run `npm run build:cloud && npx wrangler deploy --dry-run`.
-
-Cloud sign-in uses a passkey. Choose a username and save the passkey in a synced password manager. Use the same hostname and passkey on other devices. Changing domains requires planning a sign-in migration. There is currently one passkey per account and no recovery flow. Sessions last seven days. Reload to fetch changes made elsewhere. If a save conflicts, copy your draft before reloading. Each save sends the full journal, capped at 700,000 bytes per request. Export regularly and keep backups private.
-
-## Architecture
-
-| Module | Responsibility |
+| Directory | Purpose |
 | --- | --- |
-| `src/main.tsx`, `src/App.tsx` | React entry point, session state, search, and check-in flow |
-| `src/globe/` | Canvas terrain rendering, orthographic projection and its inverse |
-| `src/atlas/` | On-demand regional maps, polygon hit testing, water masks, gestures and pin animation |
-| `src/onboarding/` | Isolated practice map and journal walkthrough |
-| `src/journal/` | Visit migration, timeline sorting, date selection and image compression |
-| `src/account/`, `server/api.mjs` | Local account forms, HTTP client, sessions and SQLite transactions |
-| `cloud/worker.mjs`, `migrations/` | Passkey verification, sessions, revision checks and D1 schema |
-| `src/styles/`, `public/` | Themes, geographic data and terrain resources |
-| `tests/` | Geometry, data compatibility, journal and account tests |
-
-Map captions describe the bundled boundary layer. Some sources predate administrative reforms. Disconnected areas can belong to one unit, including Kuitun in Ili and Tanggula Town in Haixi.
-
-The renderer converts each pointer position back to geographic coordinates. On the regional map it tests lake polygons before land polygons, keeping the Great Lakes out of check-ins. Stable region IDs and a remapping table let older visits survive boundary updates.
-
-## Development
-
-| Command | Purpose |
-| --- | --- |
-| `npm test` | Run Node tests. Account tests use a disposable in-memory database. |
-| `npm run typecheck` | Check TypeScript without emitting files. |
-| `npm run build` | Type-check and build the static client into `dist/`. |
-| `npm run preview` | Preview the build with the local account service. |
-
-The local account API is restricted to localhost for development. Static hosting such as GitHub Pages supports guest mode only. Do not expose the Vite server to the internet.
+| `src/globe/` | Globe rendering and geographic projection |
+| `src/atlas/` | Regional maps and check-in interactions |
+| `src/journal/` | Travel records and journal management |
+| `src/account/` | Authentication and account settings |
+| `src/onboarding/` | Interactive walkthrough |
+| `server/` | Local account API |
+| `cloud/`, `migrations/` | Cloud API and database schema |
+| `public/` | Geographic data and visual assets |
+| `tests/` | Automated tests |
 
 ## Geographic Coverage
 
-The 8,342 travel regions across 236 maps use different geographic standards to reflect local administrative structures and provide meaningful travel units.
-
-| Country or region | Travel division |
-| --- | --- |
-| China | Prefecture-level cities and equivalent regions, with selected local exceptions |
-| United States | Counties and county equivalents |
-| Japan | Prefectures |
-| South Korea | Municipal and grouped regional boundaries |
-| Australia | Statistical areas based on SA4 and SA3 |
-| Canada | Economic regions |
-| Brazil | Intermediate geographic regions |
-| Germany | NUTS 2 statistical regions |
-| South Africa | Districts and metropolitan municipalities |
-| Antarctica | Approximate geographic sectors |
-
-Boundaries are simplified for visualization and may reflect different source years. Travel regions do not always correspond exactly to municipal limits. The map is intended for personal travel recording rather than legal or surveying purposes.
+Travel regions reflect local geographic and administrative standards, including US counties, Japanese prefectures, Chinese prefecture-level divisions, Australian statistical areas, and German NUTS 2 regions. Boundaries are simplified for visualization and may reflect different source years. Tripiary is intended for personal travel recording, not legal or surveying purposes.
 
 ## Data and Attribution
 
@@ -118,3 +87,19 @@ The globe uses generated terrain shading based on the [three-globe elevation tex
 - Brazilian Institute of Geography and Statistics (IBGE), [intermediate geographic regions](https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?intrarregiao=regiao-intermediaria&formato=application/vnd.geo+json&qualidade=intermediaria), IBGE administrative names and boundaries.
 - [geoBoundaries gbOpen](https://www.geoboundaries.org/) (Runfola et al., 2020), selected ADM2 boundaries, simplified and relabeled. Canada uses [Statistics Canada 2022](https://open.canada.ca/data/en/dataset/ef70dc3b-1069-4037-9bce-61f47e628a1d) under the [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/reference/licence). Germany uses BKG (Federal Agency for Cartography and Geodesy) 2021 NUTS250 under [dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0). South Africa uses [OCHA ROSEA and the Municipal Demarcation Board, 2020](https://data.humdata.org/dataset/south-africa-admin-level-1-boundaries), [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/).
 - Check source terms before redistribution. Some travel regions are aggregates or geographic approximations.
+
+## Changelog
+
+### v0.5 — Public deployment and refinements
+
+- Refined interface copy and changed onboarding to appear only for first-time, signed-out visitors in the same browser.
+- Connected Cloudflare Workers and D1, introduced cloud passkey authentication, and enabled automatic deployment from GitHub.
+- Refined guest check-in behavior, account validation, profile indicators, and geographic division labels.
+- Reorganized the application, introduced local SQLite accounts, and replaced the demo with an isolated interactive walkthrough.
+
+### v0.4 — Initial GitHub release
+
+- Published the initial repository with interactive globe and regional maps, 236 country and territory maps, and 8,342 travel regions.
+- Included travel check-ins, journals, bilingual search, day/night themes, and local photo support.
+
+[Full commit history](https://github.com/ZeleniaQ/Tripiary/commits/main/)
