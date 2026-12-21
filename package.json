@@ -10,9 +10,14 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/*.mjs"
+    "test": "node --test tests/*.mjs",
+    "build:cloud": "tsc --noEmit && vite build --mode cloud",
+    "deploy:cloud": "wrangler d1 migrations apply tripiary-db --remote && wrangler deploy",
+    "preview:cloud": "npm run build:cloud && wrangler d1 migrations apply tripiary-db --local && wrangler dev --local"
   },
   "dependencies": {
+    "@simplewebauthn/browser": "^13.3.0",
+    "@simplewebauthn/server": "^13.3.3",
     "lucide-react": "^1.31.0",
     "react": "19.2.6",
     "react-dom": "19.2.6"
@@ -23,7 +28,8 @@
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "6.0.2",
     "typescript": "5.9.3",
-    "vite": "8.0.13"
+    "vite": "8.0.13",
+    "wrangler": "^4.176.0"
   },
   "type": "module"
 }

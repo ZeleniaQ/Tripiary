@@ -1,0 +1,16 @@
+CREATE TABLE IF NOT EXISTS accounts (
+ id TEXT PRIMARY KEY, login TEXT UNIQUE NOT NULL, name TEXT NOT NULL,
+ credential TEXT UNIQUE NOT NULL, public_key TEXT NOT NULL,
+ counter INTEGER NOT NULL DEFAULT 0, revision INTEGER NOT NULL DEFAULT 0,
+ journal TEXT NOT NULL DEFAULT '[]'
+);
+CREATE TABLE IF NOT EXISTS sessions (
+ token TEXT PRIMARY KEY, owner TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+ expiry INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS session_expiry ON sessions(expiry);
+CREATE TABLE IF NOT EXISTS challenges (
+ token TEXT PRIMARY KEY, operation TEXT NOT NULL, challenge TEXT NOT NULL,
+ login TEXT NOT NULL, uid TEXT NOT NULL, expiry INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS challenge_expiry ON challenges(expiry);

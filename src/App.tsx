@@ -1,6 +1,8 @@
 import { Guide } from "./onboarding/Guide";
 import { clearGuestPhotos } from "./journal/memories";
-import { Account } from "./account/Account";
+import { cloud, photosEnabled } from "./features";
+import { CloudAccount } from "./account/CloudAccount";
+import { Account as LocalAccount } from "./account/Account";
 import { api, type User } from "./account/client";
 import { useState, useRef, useEffect, useMemo } from "react";
 import {
@@ -102,6 +104,7 @@ const norm = (s: string) =>
     .toLowerCase()
     .replace(/[’' .-]/g, "")
     .trim();
+const Account = cloud ? CloudAccount : LocalAccount;
 export default function App() {
   const resume = useRef<City | null>(null);
   const [guide, showGuide] = useState(true);
@@ -341,7 +344,11 @@ function JournalMap({
       try {
         mapping.current = await maps;
         if (stop) return;
-        const rows = user ? user.rows : JSON.parse(localStorage.trips || "[]");
+        const rows = user
+          ? user.rows
+          : cloud
+            ? []
+            : JSON.parse(localStorage.trips || "[]");
         const items = await canonical(rows, mapping.current);
         if (!stop) {
           setRecords(items);
@@ -418,7 +425,7 @@ function JournalMap({
   const first = sel ? firstVisit(data, sel[0]) : undefined;
   const feed = timeline(data);
   const count = changes?.length ?? draft?.photoCount ?? 0;
-  const canWrite = !!(draft?.note.trim() || count);
+  const canWrite = !!(draft?.note.trim() || (photosEnabled && count));
   async function save(
     row: Visit,
     op: "checkin" | "save" | "delete" | "remove",
@@ -490,7 +497,21 @@ function JournalMap({
               : t("临时游记已添加", "Temporary entry added"),
         );
       }
-    } catch {
+    } catch (err) {
+      if ((err as Error).message === "409")
+        return toast(
+          t(
+            "其他设备上有更新。请复制草稿后刷新。",
+            "Changes detected. Copy your draft and reload.",
+          ),
+        );
+      if ((err as Error).message === "413")
+        return toast(
+          t(
+            "记录容量已满，请导出备份。",
+            "Storage limit reached. Export a backup.",
+          ),
+        );
       toast(
         t(
           "保存失败，请检查登录、存储空间或刷新后重试",
@@ -648,10 +669,15 @@ function JournalMap({
                   {name(sel)} · {country(sel)}
                 </p>
                 <p>
-                  {t(
-                    "登录或注册后，足迹、游记和照片会保存在本机账号里。选择访客打卡，刷新、关闭页面或登录后，本次临时记录就会消失。",
-                    "Sign in or register to keep visits, entries and photos in a local account. Guest changes disappear when you reload, close this page or sign in.",
-                  )}
+                  {cloud
+                    ? t(
+                        "登录或注册后，足迹和文字游记会保存到云端。访客记录在刷新、关闭页面或登录后消失。",
+                        "Sign in to save visits and notes online. Guest changes disappear on reload, close or sign-in.",
+                      )
+                    : t(
+                        "登录或注册后，足迹、游记和照片会保存在本机账号里。选择访客打卡，刷新、关闭页面或登录后，本次临时记录就会消失。",
+                        "Sign in or register to keep visits, entries and photos in a local account. Guest changes disappear when you reload, close this page or sign in.",
+                      )}
                 </p>
                 {user === undefined ? (
                   <p>
@@ -710,7 +736,9 @@ function JournalMap({
                           entries: await Promise.all(
                             r.entries.map(async (s) => ({
                               ...s,
-                              photos: await photos(album(s.id)),
+                              photos: photosEnabled
+                                ? await photos(album(s.id))
+                                : [],
                             })),
                           ),
                         })),
@@ -903,10 +931,15 @@ function JournalMap({
                 <div className="scroll">{cards(timeline(here))}</div>
                 {!timeline(here).length && (
                   <p>
-                    {t(
-                      "这里还没有游记。可以写一段文字，也可以只放照片。",
-                      "Add your first note or photo here.",
-                    )}
+                    {cloud
+                      ? t(
+                          "这里还没有游记，写下第一段回忆吧。",
+                          "Write your first memory here.",
+                        )
+                      : t(
+                          "这里还没有游记。可以写一段文字，也可以只放照片。",
+                          "Add your first note or photo here.",
+                        )}
                   </p>
                 )}
                 <button className="primary" onClick={() => openStory(first)}>
@@ -919,10 +952,15 @@ function JournalMap({
                   onClick={() => {
                     if (
                       confirm(
-                        t(
-                          "删除这次打卡和关联的所有游记及照片？",
-                          "Delete this visit and its entries and photos?",
-                        ),
+                        cloud
+                          ? t(
+                              "删除这次打卡及所有关联的游记？",
+                              "Delete this visit and its entries?",
+                            )
+                          : t(
+                              "删除这次打卡和关联的所有游记及照片？",
+                              "Delete this visit and its entries and photos?",
+                            ),
                       )
                     )
                       save(first, "remove");
@@ -1010,7 +1048,24 @@ function JournalMap({
                       }
                     />
                   </label>
-                  {
+                  {!photosEnabled ? (
+                    <div className="album">
+                      <button
+                        type="button"
+                        className="attach"
+                        onClick={() =>
+                          toast(
+                            t(
+                              "照片上传暂未开放",
+                              "Photo uploads are not available yet.",
+                            ),
+                          )
+                        }
+                      >
+                        {t("添加照片 · 暂未开放", "Add photo · Coming soon")}
+                      </button>
+                    </div>
+                  ) : (
                     <Album
                       key={draft.id}
                       id={album(draft.id)}
@@ -1018,13 +1073,15 @@ function JournalMap({
                       working={working}
                       t={t}
                     />
-                  }
+                  )}
                   {!canWrite && (
                     <p className="guidance">
-                      {t(
-                        "至少写一段文字或添加一张照片。",
-                        "Add a note or at least one photo.",
-                      )}
+                      {cloud
+                        ? t("请填写游记文字。", "Write a note to save.")
+                        : t(
+                            "至少写一段文字或添加一张照片。",
+                            "Add a note or at least one photo.",
+                          )}
                     </p>
                   )}
                   <button
@@ -1042,10 +1099,15 @@ function JournalMap({
                     onClick={() => {
                       if (
                         confirm(
-                          t(
-                            "删除这篇游记和关联照片？首次打卡会保留。",
-                            "Delete this entry and photos? Your first visit stays.",
-                          ),
+                          cloud
+                            ? t(
+                                "删除这篇游记？首次打卡会保留。",
+                                "Delete this entry and keep the visit?",
+                              )
+                            : t(
+                                "删除这篇游记和关联照片？首次打卡会保留。",
+                                "Delete this entry and photos? Your first visit stays.",
+                              ),
                         )
                       )
                         save(entry, "delete");

@@ -9,3 +9,5 @@ dist/
 *.tsbuildinfo
 coverage/
 Tripiary*.json
+.wrangler/
+.dev.vars*

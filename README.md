@@ -21,7 +21,7 @@ Switch to English with the language button. Open the profile icon. In **Settings
 
 - Rotate the globe, zoom with a wheel or pinch gesture, and select a country to open its regional map. Switch between day and night themes.
 - Search in English or Simplified Chinese. Supported city aliases lead to the corresponding travel region.
-- Track distinct places, countries or territories, and continents. Reopen a highlighted region to add text, photos, or both.
+- Track distinct places, countries or territories, and continents. Reopen a highlighted region to write a note. Local mode also supports photos.
 - Browse the journal by date or visited place. Each entry has a location and an independent date.
 - Export a personal JSON archive with available photos from Settings. Keep this private. The app currently has no import screen.
 
@@ -31,13 +31,27 @@ Switch to English with the language button. Open the profile icon. In **Settings
 | --- | --- | --- |
 | Practice | React state | Discarded on exit or reload |
 | Guest | Page memory for new visits, notes and photos | Until reload, closing the page or signing in |
+| Cloud account | Cloudflare D1 | Visits and text entries available after sign-in on the same site |
 | Local account | SQLite in `~/.tripiary/journal.sqlite` | Log in from browsers using the same local service |
 
 When you select an unvisited region as a guest, you can sign in and resume at the same destination or continue temporarily. Export before leaving if you want a copy. Changes made as a guest are temporary, including edits to legacy records. Previously saved guest records remain available in their original browser and origin.
 
-New usernames accept 1–20 characters including letters, digits and symbols without whitespace. Logins are case insensitive. New passwords accept 6–30 characters. Use a long, unique password. Existing v0.5 credentials still work.
+In local mode, new usernames accept 1–20 characters including letters, digits and symbols without whitespace. Logins are case insensitive. New passwords accept 6–30 characters. Use a long, unique password. Existing v0.5 credentials still work.
 
 Local accounts support registration, sign-in, display names, password changes, and sign-out. Passwords use salted scrypt hashes. Sessions expire after seven days. Changing a password ends existing sessions. There is no password recovery service yet. Journal content and photos are stored unencrypted on disk. Keep database backups private and stop the server before copying the database.
+
+## Deploy to Cloudflare Workers
+
+The production build serves the map and the account API on one HTTPS origin. GitHub stores source code. A Cloudflare D1 database stores account identifiers, passkey public keys, sessions and journals. No R2 bucket is needed. The cloud editor requires text and disables photo uploads. Local SQLite accounts and their photos stay on the original computer.
+
+1. Use Node 24 and run `npm ci`. To test against disposable local D1 storage, run `npm run preview:cloud` and open the localhost URL. Local Worker state lives in `.wrangler/`.
+2. Check the D1 binding in `wrangler.jsonc`. This repository targets `tripiary-db`. For a fork, create your own D1 database and replace the database ID. Never commit tokens or database exports.
+3. In Cloudflare Workers & Pages, import the GitHub repository as a Worker named `tripiary`. Select `main`, use the repository root, set `NODE_VERSION=24`, and disable preview builds. Set the build command to `npm run build:cloud` and the deploy command to `npm run deploy:cloud`. The deployment token needs permission to deploy the Worker and apply D1 migrations.
+4. Deploy. Each production deployment applies pending SQL migrations before publishing. The first migration creates empty tables. Use the stable workers.dev URL for registration. Subsequent pushes to main trigger deployments.
+
+For a manual deployment from the repository root, run `npx wrangler login`, then `npm run build:cloud && npm run deploy:cloud`. This writes to the remote database and publishes the Worker. For a bundle check only, run `npm run build:cloud && npx wrangler deploy --dry-run`.
+
+Cloud sign-in uses a passkey. Choose a username and save the passkey in a synced password manager. Use the same hostname and passkey on other devices. Changing domains requires planning a sign-in migration. There is currently one passkey per account and no recovery flow. Sessions last seven days. Reload to fetch changes made elsewhere. If a save conflicts, copy your draft before reloading. Each save sends the full journal, capped at 700,000 bytes per request. Export regularly and keep backups private.
 
 ## Architecture
 
@@ -49,6 +63,7 @@ Local accounts support registration, sign-in, display names, password changes, a
 | `src/onboarding/` | Isolated practice map and journal walkthrough |
 | `src/journal/` | Visit migration, timeline sorting, date selection and image compression |
 | `src/account/`, `server/api.mjs` | Local account forms, HTTP client, sessions and SQLite transactions |
+| `cloud/worker.mjs`, `migrations/` | Passkey verification, sessions, revision checks and D1 schema |
 | `src/styles/`, `public/` | Themes, geographic data and terrain resources |
 | `tests/` | Geometry, data compatibility, journal and account tests |
 
@@ -65,7 +80,7 @@ The renderer converts each pointer position back to geographic coordinates. On t
 | `npm run build` | Type-check and build the static client into `dist/`. |
 | `npm run preview` | Preview the build with the local account service. |
 
-The account API is restricted to localhost for development. Static hosting such as GitHub Pages supports guest mode only. Do not expose the Vite server to the internet. Public accounts and cross-device sync require a separately deployed backend, HTTPS and persistent storage.
+The local account API is restricted to localhost for development. Static hosting such as GitHub Pages supports guest mode only. Do not expose the Vite server to the internet.
 
 ## Geographic Coverage
 
