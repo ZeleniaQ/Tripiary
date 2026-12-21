@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { project, inverse } from "../app/earth.ts";
+import { project, inverse } from "../src/globe/earth.ts";
 
 const cities = JSON.parse(
   readFileSync(new URL("../public/cities.json", import.meta.url), "utf8"),
@@ -62,7 +62,7 @@ test("Independent city zones use stable IDs", () => {
   }
 });
 
-import { contains } from "../app/geo.ts";
+import { contains } from "../src/atlas/geo.ts";
 test("Every place has its own selectable area and anchor", () => {
   const lookup = new Map(cities.map((c) => [c[0], c]));
   for (const code of Object.keys(world)) {
@@ -171,4 +171,34 @@ test("Champaign and Urbana have one county, and Sydney and Newcastle are separat
   assert.notEqual(au, identify("AU", 151.775, -32.928));
   assert.equal(read("atlas/US").local.length, 3144);
   assert.equal(read("atlas/AU").local.length, 72);
+});
+test("All maps have bilingual division labels and both Chinese exclaves retain their parent region", () => {
+  const readJson = (path) =>
+    JSON.parse(readFileSync(new URL("../" + path, import.meta.url), "utf8"));
+  const units = readJson("src/atlas/divisions.json");
+  for (const c of readJson("public/cities.json"))
+    assert.ok(units[c[3]]?.length === 2 && units[c[3]].every(Boolean));
+  const zones = readJson("public/atlas/CN.json").local;
+  for (const [id, points] of [
+    [
+      "71654000",
+      [
+        [84.98, 44.43],
+        [81.32, 43.92],
+      ],
+    ],
+    [
+      "71632800",
+      [
+        [91.5, 33.8],
+        [97.37, 37.37],
+      ],
+    ],
+  ]) {
+    for (const [x, y] of points)
+      assert.deepEqual(
+        zones.filter((z) => contains(z[1], x, y)).map((z) => z[0]),
+        [id],
+      );
+  }
 });

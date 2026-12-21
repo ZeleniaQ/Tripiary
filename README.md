@@ -1,41 +1,75 @@
-# LumaTerra
+# Tripiary
 
-**A personal travel atlas for discovering the world, marking the places you have visited, and preserving the memories you made along the way.**
+**A travel journal you can explore on a globe.**
 
-LumaTerra is an interactive web application that combines a rotatable globe, geographically defined travel regions, and a personal travel journal. Explore the world at a global scale, zoom into individual countries and regions, and gradually illuminate your own map through travel.
+Spin the globe, choose a country, and drop a pin to light up a region. A place holds one first-visit date and as many journal entries as you like. If all you remember is the month, leave the day blank.
 
-The standalone web edition runs entirely in the browser, with no required account, paid map API, or backend service.
+## Try it locally
+
+Use Node.js 24 and npm. Run these commands in the repository root.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [localhost:5173](http://localhost:5173). Each page load starts a short practice session. Visit Beijing, choose a date, and preview a journal entry, or select **Skip** at any time. Practice entries live only in memory.
+
+Switch to English with the language button. Open the profile icon. In **Settings**, choose **Create a local account** or keep using the guest map. No external map keys, email provider, or hosted database are required.
 
 ## Features
 
-- **Interactive globe** — Rotate and zoom a terrain-shaded globe with country boundaries, zoom-dependent labels, and animated transitions between the globe and regional maps.
-- **Global travel map** — Explore 8,342 selectable travel regions across 236 country and territory maps. Regional divisions follow local administrative or statistical geography where practical.
-- **Travel check-ins** — Mark visited regions with an animated pin and persistent map highlighting. Record a full visit date or just the year and month.
-- **Personal travel journal** — Create multiple dated entries for each visited region using text, photos, or both. Journal dates are independent of the original check-in date, and entries can be browsed chronologically.
-- **Travel statistics** — Track the number of visited places, countries or territories, and continents.
-- **Bilingual search and interface** — Search for destinations in English or Simplified Chinese, including supported alternative place names.
-- **Geographic detail** — View regional boundaries, major rivers, and lakes. Covered lake and reservoir surfaces are excluded from check-ins.
-- **Personalized experience** — Switch between light and dark themes, explore sample travels, and use the application with mouse or touch controls.
-- **Local data and export** — Save visits and journal text in browser storage, store compressed photos in IndexedDB, and export personal records as JSON.
+- Rotate the globe, zoom with a wheel or pinch gesture, and select a country to open its regional map. Switch between day and night themes.
+- Search in English or Simplified Chinese. Supported city aliases lead to the corresponding travel region.
+- Track distinct places, countries or territories, and continents. Reopen a highlighted region to add text, photos, or both.
+- Browse the journal by date or visited place. Each entry has a location and an independent date.
+- Export a personal JSON archive with available photos from Settings. Keep this private. The app currently has no import screen.
 
-## Technical Design
+## Where data lives
 
-LumaTerra uses a custom Canvas 2D geographic renderer with orthographic projection to produce an interactive three-dimensional globe appearance. Forward and inverse coordinate transforms connect geographic coordinates to screen coordinates, while polygon hit-testing enables direct selection of map regions.
+| Mode | Storage | Scope |
+| --- | --- | --- |
+| Practice | React state | Discarded on exit or reload |
+| Guest | Page memory for new visits, notes and photos | Until reload, closing the page or signing in |
+| Local account | SQLite in `~/.tripiary/journal.sqlite` | Log in from browsers using the same local service |
 
-Map data is bundled locally and loaded by country or territory as needed. Travel records use stable region identifiers, with a remapping mechanism that preserves previous check-ins when geographic divisions change.
+When you select an unvisited region as a guest, you can sign in and resume at the same destination or continue temporarily. Export before leaving if you want a copy. Changes made as a guest are temporary, including edits to legacy records. Previously saved guest records remain available in their original browser and origin.
 
-| Technology | Purpose |
+New usernames accept 1–20 characters including letters, digits and symbols without whitespace. Logins are case insensitive. New passwords accept 6–30 characters. Use a long, unique password. Existing v0.5 credentials still work.
+
+Local accounts support registration, sign-in, display names, password changes, and sign-out. Passwords use salted scrypt hashes. Sessions expire after seven days. Changing a password ends existing sessions. There is no password recovery service yet. Journal content and photos are stored unencrypted on disk. Keep database backups private and stop the server before copying the database.
+
+## Architecture
+
+| Module | Responsibility |
 | --- | --- |
-| React and TypeScript | Application state, user interface, and typed application logic |
-| Canvas 2D API | Globe projection, terrain shading, map rendering, and animations |
-| Vite | Local development and static production builds |
-| CSS | Responsive layouts, themes, and transitions |
-| LocalStorage and IndexedDB | Local travel records, user preferences, and journal photos |
-| Node.js test runner | Geographic, data migration, and journal tests |
+| `src/main.tsx`, `src/App.tsx` | React entry point, session state, search, and check-in flow |
+| `src/globe/` | Canvas terrain rendering, orthographic projection and its inverse |
+| `src/atlas/` | On-demand regional maps, polygon hit testing, water masks, gestures and pin animation |
+| `src/onboarding/` | Isolated practice map and journal walkthrough |
+| `src/journal/` | Visit migration, timeline sorting, date selection and image compression |
+| `src/account/`, `server/api.mjs` | Local account forms, HTTP client, sessions and SQLite transactions |
+| `src/styles/`, `public/` | Themes, geographic data and terrain resources |
+| `tests/` | Geometry, data compatibility, journal and account tests |
+
+Map captions describe the bundled boundary layer. Some sources predate administrative reforms. Disconnected areas can belong to one unit, including Kuitun in Ili and Tanggula Town in Haixi.
+
+The renderer converts each pointer position back to geographic coordinates. On the regional map it tests lake polygons before land polygons, keeping the Great Lakes out of check-ins. Stable region IDs and a remapping table let older visits survive boundary updates.
+
+## Development
+
+| Command | Purpose |
+| --- | --- |
+| `npm test` | Run Node tests. Account tests use a disposable in-memory database. |
+| `npm run typecheck` | Check TypeScript without emitting files. |
+| `npm run build` | Type-check and build the static client into `dist/`. |
+| `npm run preview` | Preview the build with the local account service. |
+
+The account API is restricted to localhost for development. Static hosting such as GitHub Pages supports guest mode only. Do not expose the Vite server to the internet. Public accounts and cross-device sync require a separately deployed backend, HTTPS and persistent storage.
 
 ## Geographic Coverage
 
-Travel regions use different geographic standards to reflect local administrative structures and provide meaningful travel units.
+The 8,342 travel regions across 236 maps use different geographic standards to reflect local administrative structures and provide meaningful travel units.
 
 | Country or region | Travel division |
 | --- | --- |
@@ -51,62 +85,6 @@ Travel regions use different geographic standards to reflect local administrativ
 | Antarctica | Approximate geographic sectors |
 
 Boundaries are simplified for visualization and may reflect different source years. Travel regions do not always correspond exactly to municipal limits. The map is intended for personal travel recording rather than legal or surveying purposes.
-
-## Getting Started
-
-Install Node.js 24 and npm. Clone or download the repository, open the project directory in your editor, and run
-
-```bash
-npm ci
-npm run dev
-```
-
-Open http://localhost:5173/ or the address printed in the terminal.
-
-The default web edition requires no API keys or database configuration.
-
-### Build and test
-
-```bash
-npm run typecheck
-node --test tests/*.mjs
-npm run build
-npm run preview
-```
-
-The production build is generated in `demo-dist/` and can be deployed to a static hosting service such as GitHub Pages. Publish the build output, rather than the source directory.
-
-## Project Structure
-
-| Path | Responsibility |
-| --- | --- |
-| `app/page.tsx` | Main interface, search, check-ins, and journal workflow |
-| `app/atlas.tsx` | Globe and regional map rendering, gestures, and transitions |
-| `app/earth.ts` | Orthographic projection, inverse projection, and terrain shading |
-| `app/geo.ts` | Geographic geometry, region selection utilities, and pin animation |
-| `app/journal.ts` | Journal entries, chronology, and legacy record migration |
-| `app/memories.tsx` | Date selection, photo processing, and local photo storage |
-| `app/globals.css` | Responsive interface and visual themes |
-| `public/` | Geographic datasets, region boundaries, hydrography, and textures |
-| `tests/` | Automated geographic and journal tests |
-| `demo.tsx` | Standalone web application entry point |
-| `vite.demo.ts` | Standalone build configuration |
-
-The repository also retains an optional hosted integration under `app/api/`, `db/`, and `drizzle/`. Its full build requires the corresponding hosting environment, trusted authentication, and a Cloudflare D1 database binding. These services are not required to run or deploy the standalone web edition.
-
-## Current Status and Roadmap
-
-**Version 0.4.0** provides the interactive map, local check-ins, journal, photo storage, and data export.
-
-Records and photos in the standalone edition are specific to the current browser and site address. Export important memories before clearing browser data. JSON import and cross-device synchronization are not currently available in the standalone edition.
-
-Planned development includes:
-
-- Independent user accounts and cross-device synchronization
-- Mobile application support
-- Optional location-based check-ins
-- Selective sharing of travel maps and journal entries
-- Continued refinement of geographic coverage and multilingual place names
 
 ## Data and Attribution
 
@@ -124,4 +102,4 @@ The globe uses generated terrain shading based on the [three-globe elevation tex
 - Australian Bureau of Statistics, [ASGS Edition 3 digital boundaries](https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files), 2021 SA4 and SA3. Selected metropolitan areas grouped and outback areas subdivided along statistical boundaries. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Brazilian Institute of Geography and Statistics (IBGE), [intermediate geographic regions](https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?intrarregiao=regiao-intermediaria&formato=application/vnd.geo+json&qualidade=intermediaria), IBGE administrative names and boundaries.
 - [geoBoundaries gbOpen](https://www.geoboundaries.org/) (Runfola et al., 2020), selected ADM2 boundaries, simplified and relabeled. Canada uses [Statistics Canada 2022](https://open.canada.ca/data/en/dataset/ef70dc3b-1069-4037-9bce-61f47e628a1d) under the [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/reference/licence). Germany uses BKG (Federal Agency for Cartography and Geodesy) 2021 NUTS250 under [dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0). South Africa uses [OCHA ROSEA and the Municipal Demarcation Board, 2020](https://data.humdata.org/dataset/south-africa-admin-level-1-boundaries), [CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/).
-- Check source terms before redistribution. Some travel regions are aggregates or geographic approximations. See [the v0.4 release notes (Chinese)](UPDATE-CN.md) for the regional mapping rules, migration behavior and accuracy limitations.
+- Check source terms before redistribution. Some travel regions are aggregates or geographic approximations.

@@ -5,9 +5,7 @@ import {
   changeStory,
   timeline,
   firstVisit,
-  pack,
-  unpack,
-} from "../app/journal.ts";
+} from "../src/journal/journal.ts";
 const v = { id: "v", city: "Beijing", day: "2022-12", entries: [] };
 const s = {
   id: "s",
@@ -35,7 +33,6 @@ test("A text entry and photo-only entry leave the first check-in intact", () => 
   assert.equal(v3.entries.length, 2);
   assert.equal(timeline([v3])[0].story.id, "s");
   assert.equal(changeStory(v3, s, true).day, v.day);
-  assert.deepEqual(unpack(pack(v3.entries)).entries, v3.entries);
 });
 test("Blank entries are rejected", () => {
   assert.throws(() => changeStory(v, { ...s, note: " \n  " }));

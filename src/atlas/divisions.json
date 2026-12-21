@@ -1,0 +1,946 @@
+{
+  "AD": [
+    "教区",
+    "Parishes"
+  ],
+  "AE": [
+    "酋长国",
+    "Emirates"
+  ],
+  "AF": [
+    "省",
+    "Provinces"
+  ],
+  "AG": [
+    "教区及属地",
+    "Parishes & dependencies"
+  ],
+  "AI": [
+    "区",
+    "Districts"
+  ],
+  "AL": [
+    "县",
+    "Counties"
+  ],
+  "AM": [
+    "省及同级区",
+    "Provinces & equivalents"
+  ],
+  "AO": [
+    "省",
+    "Provinces"
+  ],
+  "AQ": [
+    "地理扇区",
+    "Geographic sectors"
+  ],
+  "AR": [
+    "省及首都",
+    "Provinces & capital"
+  ],
+  "AS": [
+    "区及环礁",
+    "Districts & atolls"
+  ],
+  "AT": [
+    "联邦州",
+    "Federal states"
+  ],
+  "AU": [
+    "SA4及SA3统计区",
+    "SA4 & SA3 groups"
+  ],
+  "AW": [
+    "全境",
+    "Entire territory"
+  ],
+  "AX": [
+    "市镇",
+    "Municipalities"
+  ],
+  "AZ": [
+    "区及同级区",
+    "Districts & equivalents"
+  ],
+  "BA": [
+    "州",
+    "Cantons"
+  ],
+  "BB": [
+    "教区",
+    "Parishes"
+  ],
+  "BD": [
+    "专区",
+    "Divisions"
+  ],
+  "BE": [
+    "省及首都区",
+    "Provinces & capital region"
+  ],
+  "BF": [
+    "省",
+    "Provinces"
+  ],
+  "BG": [
+    "州",
+    "Provinces"
+  ],
+  "BH": [
+    "省",
+    "Governorates"
+  ],
+  "BI": [
+    "省",
+    "Provinces"
+  ],
+  "BJ": [
+    "省",
+    "Departments"
+  ],
+  "BL": [
+    "全境",
+    "Entire territory"
+  ],
+  "BM": [
+    "教区及市镇",
+    "Parishes & municipalities"
+  ],
+  "BN": [
+    "区",
+    "Districts"
+  ],
+  "BO": [
+    "省",
+    "Departments"
+  ],
+  "BR": [
+    "中间地理区",
+    "Intermediate regions"
+  ],
+  "BS": [
+    "区及同级区",
+    "Districts & equivalents"
+  ],
+  "BT": [
+    "区",
+    "Districts"
+  ],
+  "BW": [
+    "区及同级区",
+    "Districts & equivalents"
+  ],
+  "BY": [
+    "地区及同级区",
+    "Regions & equivalents"
+  ],
+  "BZ": [
+    "区",
+    "Districts"
+  ],
+  "CA": [
+    "经济区",
+    "Economic regions"
+  ],
+  "CD": [
+    "省及同级区",
+    "Provinces & equivalents"
+  ],
+  "CF": [
+    "专区及同级区",
+    "Prefectures & equivalents"
+  ],
+  "CG": [
+    "地区",
+    "Regions"
+  ],
+  "CH": [
+    "州",
+    "Cantons"
+  ],
+  "CI": [
+    "地区及同级区",
+    "Regions & equivalents"
+  ],
+  "CK": [
+    "岛屿分区",
+    "Islands"
+  ],
+  "CL": [
+    "大区",
+    "Regions"
+  ],
+  "CM": [
+    "省",
+    "Provinces"
+  ],
+  "CN": [
+    "地级及同级区",
+    "Prefecture-level areas"
+  ],
+  "CO": [
+    "省及首都区",
+    "Departments & capital"
+  ],
+  "CR": [
+    "省",
+    "Provinces"
+  ],
+  "CU": [
+    "省及同级区",
+    "Provinces & equivalents"
+  ],
+  "CV": [
+    "市镇",
+    "Municipalities"
+  ],
+  "CW": [
+    "全境",
+    "Entire territory"
+  ],
+  "CY": [
+    "区",
+    "Districts"
+  ],
+  "CZ": [
+    "地区",
+    "Regions"
+  ],
+  "DE": [
+    "NUTS2统计区",
+    "NUTS 2 regions"
+  ],
+  "DJ": [
+    "地区及同级区",
+    "Regions & equivalents"
+  ],
+  "DK": [
+    "大区",
+    "Regions"
+  ],
+  "DM": [
+    "教区",
+    "Parishes"
+  ],
+  "DO": [
+    "省及同级区",
+    "Provinces & equivalents"
+  ],
+  "DZ": [
+    "省",
+    "Provinces"
+  ],
+  "EC": [
+    "省",
+    "Provinces"
+  ],
+  "EE": [
+    "县",
+    "Counties"
+  ],
+  "EG": [
+    "省",
+    "Governorates"
+  ],
+  "EH": [
+    "全境",
+    "Entire territory"
+  ],
+  "ER": [
+    "地区",
+    "Regions"
+  ],
+  "ES": [
+    "省及自治市",
+    "Provinces & autonomous cities"
+  ],
+  "ET": [
+    "州及同级区",
+    "States & equivalents"
+  ],
+  "FI": [
+    "区",
+    "Regions"
+  ],
+  "FJ": [
+    "大区",
+    "Divisions"
+  ],
+  "FK": [
+    "全境",
+    "Entire territory"
+  ],
+  "FM": [
+    "州",
+    "States"
+  ],
+  "FO": [
+    "全境",
+    "Entire territory"
+  ],
+  "FR": [
+    "省",
+    "Departments"
+  ],
+  "GA": [
+    "省",
+    "Provinces"
+  ],
+  "GB": [
+    "地方行政区",
+    "Local authorities"
+  ],
+  "GD": [
+    "教区及属地",
+    "Parishes & dependencies"
+  ],
+  "GE": [
+    "地区及同级区",
+    "Regions & equivalents"
+  ],
+  "GG": [
+    "全境",
+    "Entire territory"
+  ],
+  "GH": [
+    "地区",
+    "Regions"
+  ],
+  "GI": [
+    "全境",
+    "Entire territory"
+  ],
+  "GL": [
+    "市镇及其他地区",
+    "Municipalities & other areas"
+  ],
+  "GM": [
+    "区及同级区",
+    "Districts & equivalents"
+  ],
+  "GN": [
+    "专区及同级区",
+    "Prefectures & equivalents"
+  ],
+  "GQ": [
+    "省",
+    "Provinces"
+  ],
+  "GR": [
+    "地区及同级区",
+    "Regions & equivalents"
+  ],
+  "GS": [
+    "全境",
+    "Entire territory"
+  ],
+  "GT": [
+    "省",
+    "Departments"
+  ],
+  "GU": [
+    "全境",
+    "Entire territory"
+  ],
+  "GW": [
+    "地区及同级区",
+    "Regions & equivalents"
+  ],
+  "GY": [
+    "地区",
+    "Regions"
+  ],
+  "HM": [
+    "全境",
+    "Entire territory"
+  ],
+  "HN": [
+    "省",
+    "Departments"
+  ],
+  "HR": [
+    "郡及首都",
+    "Counties & capital"
+  ],
+  "HT": [
+    "省",
+    "Departments"
+  ],
+  "HU": [
+    "郡及市",
+    "Counties & cities"
+  ],
+  "ID": [
+    "省级行政区",
+    "Provincial areas"
+  ],
+  "IE": [
+    "郡及市",
+    "Counties & cities"
+  ],
+  "IL": [
+    "行政区",
+    "Districts"
+  ],
+  "IM": [
+    "全境",
+    "Entire territory"
+  ],
+  "IN": [
+    "邦及中央直辖区",
+    "States & union territories"
+  ],
+  "IO": [
+    "全境",
+    "Entire territory"
+  ],
+  "IQ": [
+    "省",
+    "Provinces"
+  ],
+  "IR": [
+    "省",
+    "Provinces"
+  ],
+  "IS": [
+    "地区及同级区",
+    "Regions & equivalents"
+  ],
+  "IT": [
+    "省及同级区",
+    "Provincial areas"
+  ],
+  "JE": [
+    "全境",
+    "Entire territory"
+  ],
+  "JM": [
+    "教区",
+    "Parishes"
+  ],
+  "JO": [
+    "省",
+    "Provinces"
+  ],
+  "JP": [
+    "都道府县",
+    "Prefectures"
+  ],
+  "KE": [
+    "原省级区",
+    "Former provinces"
+  ],
+  "KG": [
+    "地区",
+    "Regions"
+  ],
+  "KH": [
+    "省及同级区",
+    "Provinces & equivalents"
+  ],
+  "KI": [
+    "全境",
+    "Entire territory"
+  ],
+  "KM": [
+    "岛屿",
+    "Islands"
+  ],
+  "KN": [
+    "教区",
+    "Parishes"
+  ],
+  "KP": [
+    "道及直辖市",
+    "Provinces & cities"
+  ],
+  "KR": [
+    "市郡区组合",
+    "Municipal groups"
+  ],
+  "KW": [
+    "省",
+    "Provinces"
+  ],
+  "KY": [
+    "全境",
+    "Entire territory"
+  ],
+  "KZ": [
+    "州及城市",
+    "Regions & cities"
+  ],
+  "LA": [
+    "省及同级区",
+    "Provinces & equivalents"
+  ],
+  "LB": [
+    "省",
+    "Provinces"
+  ],
+  "LC": [
+    "区",
+    "Quarters"
+  ],
+  "LI": [
+    "市镇",
+    "Municipalities"
+  ],
+  "LK": [
+    "区",
+    "Districts"
+  ],
+  "LR": [
+    "县",
+    "Counties"
+  ],
+  "LS": [
+    "区",
+    "Districts"
+  ],
+  "LT": [
+    "县",
+    "Counties"
+  ],
+  "LU": [
+    "区",
+    "Districts"
+  ],
+  "LV": [
+    "市镇及同级区",
+    "Municipal areas"
+  ],
+  "LY": [
+    "省级区",
+    "Governorates"
+  ],
+  "MA": [
+    "大区",
+    "Regions"
+  ],
+  "MC": [
+    "全境",
+    "Entire territory"
+  ],
+  "MD": [
+    "区及同级区",
+    "Districts & equivalents"
+  ],
+  "ME": [
+    "市镇",
+    "Municipalities"
+  ],
+  "MF": [
+    "全境",
+    "Entire territory"
+  ],
+  "MG": [
+    "地区及同级区",
+    "Regions & equivalents"
+  ],
+  "MH": [
+    "岛屿分区",
+    "Islands"
+  ],
+  "MK": [
+    "市镇及同级区",
+    "Municipal areas"
+  ],
+  "ML": [
+    "地区及同级区",
+    "Regions & equivalents"
+  ],
+  "MM": [
+    "州及同级区",
+    "States & equivalents"
+  ],
+  "MN": [
+    "省及首都",
+    "Provinces & capital"
+  ],
+  "MP": [
+    "市镇",
+    "Municipalities"
+  ],
+  "MR": [
+    "地区及同级区",
+    "Regions & equivalents"
+  ],
+  "MS": [
+    "教区",
+    "Parishes"
+  ],
+  "MT": [
+    "地方议会辖区",
+    "Local councils"
+  ],
+  "MU": [
+    "区及同级区",
+    "Districts & equivalents"
+  ],
+  "MV": [
+    "环礁及城市",
+    "Atolls & cities"
+  ],
+  "MW": [
+    "区",
+    "Districts"
+  ],
+  "MX": [
+    "联邦实体",
+    "Federal entities"
+  ],
+  "MY": [
+    "州及联邦直辖区",
+    "States & federal territories"
+  ],
+  "MZ": [
+    "省",
+    "Provinces"
+  ],
+  "NA": [
+    "地区",
+    "Regions"
+  ],
+  "NC": [
+    "省",
+    "Provinces"
+  ],
+  "NE": [
+    "省及同级区",
+    "Departments & equivalents"
+  ],
+  "NF": [
+    "全境",
+    "Entire territory"
+  ],
+  "NG": [
+    "州及首都区",
+    "States & capital territory"
+  ],
+  "NI": [
+    "省及同级区",
+    "Departments & equivalents"
+  ],
+  "NL": [
+    "省及特别市",
+    "Provinces & special municipalities"
+  ],
+  "NO": [
+    "郡及属地",
+    "Counties & territories"
+  ],
+  "NP": [
+    "原专区",
+    "Former zones"
+  ],
+  "NR": [
+    "区",
+    "Districts"
+  ],
+  "NU": [
+    "全境",
+    "Entire territory"
+  ],
+  "NZ": [
+    "大区及同级区",
+    "Regional areas"
+  ],
+  "OM": [
+    "省级区",
+    "Governorates"
+  ],
+  "PA": [
+    "省及原住民区",
+    "Provinces & indigenous territories"
+  ],
+  "PE": [
+    "省及同级区",
+    "Provinces & equivalents"
+  ],
+  "PF": [
+    "行政分区",
+    "Divisions"
+  ],
+  "PG": [
+    "省",
+    "Provinces"
+  ],
+  "PH": [
+    "省及独立市",
+    "Provinces & cities"
+  ],
+  "PK": [
+    "省及同级区",
+    "Provinces & equivalents"
+  ],
+  "PL": [
+    "省",
+    "Voivodeships"
+  ],
+  "PM": [
+    "市镇",
+    "Municipalities"
+  ],
+  "PN": [
+    "全境",
+    "Entire territory"
+  ],
+  "PR": [
+    "全境",
+    "Entire territory"
+  ],
+  "PS": [
+    "行政区",
+    "Administrative areas"
+  ],
+  "PT": [
+    "区及自治区",
+    "Districts & autonomous regions"
+  ],
+  "PW": [
+    "州",
+    "States"
+  ],
+  "PY": [
+    "省及同级区",
+    "Departments & equivalents"
+  ],
+  "QA": [
+    "市镇",
+    "Municipalities"
+  ],
+  "RO": [
+    "郡及首都",
+    "Counties & capital"
+  ],
+  "RS": [
+    "区及同级区",
+    "Districts & equivalents"
+  ],
+  "RU": [
+    "联邦主体",
+    "Federal subjects"
+  ],
+  "RW": [
+    "省",
+    "Provinces"
+  ],
+  "SA": [
+    "省",
+    "Regions"
+  ],
+  "SB": [
+    "省",
+    "Provinces"
+  ],
+  "SC": [
+    "区",
+    "Districts"
+  ],
+  "SD": [
+    "州及同级区",
+    "States & equivalents"
+  ],
+  "SE": [
+    "省",
+    "Counties"
+  ],
+  "SG": [
+    "社区发展理事会辖区",
+    "CDC districts"
+  ],
+  "SH": [
+    "岛屿",
+    "Islands"
+  ],
+  "SI": [
+    "市镇及同级区",
+    "Municipal areas"
+  ],
+  "SK": [
+    "地区",
+    "Regions"
+  ],
+  "SL": [
+    "省",
+    "Provinces"
+  ],
+  "SM": [
+    "堡区",
+    "Castelli"
+  ],
+  "SN": [
+    "地区",
+    "Regions"
+  ],
+  "SO": [
+    "地区",
+    "Regions"
+  ],
+  "SR": [
+    "区",
+    "Districts"
+  ],
+  "SS": [
+    "州",
+    "States"
+  ],
+  "ST": [
+    "行政区",
+    "Administrative areas"
+  ],
+  "SV": [
+    "省",
+    "Departments"
+  ],
+  "SX": [
+    "全境",
+    "Entire territory"
+  ],
+  "SY": [
+    "省",
+    "Provinces"
+  ],
+  "SZ": [
+    "区",
+    "Districts"
+  ],
+  "TC": [
+    "区",
+    "Districts"
+  ],
+  "TD": [
+    "专区及同级区",
+    "Prefectures & equivalents"
+  ],
+  "TF": [
+    "地区",
+    "Districts"
+  ],
+  "TG": [
+    "地区",
+    "Regions"
+  ],
+  "TH": [
+    "省及曼谷",
+    "Provinces & Bangkok"
+  ],
+  "TJ": [
+    "地区及同级区",
+    "Regions & equivalents"
+  ],
+  "TL": [
+    "区",
+    "Districts"
+  ],
+  "TM": [
+    "省",
+    "Provinces"
+  ],
+  "TN": [
+    "省",
+    "Governorates"
+  ],
+  "TO": [
+    "行政分区",
+    "Divisions"
+  ],
+  "TR": [
+    "省",
+    "Provinces"
+  ],
+  "TT": [
+    "市镇及地区",
+    "Municipalities & regions"
+  ],
+  "TV": [
+    "全境",
+    "Entire territory"
+  ],
+  "TZ": [
+    "地区",
+    "Regions"
+  ],
+  "UA": [
+    "州及同级区",
+    "Oblasts & equivalents"
+  ],
+  "UG": [
+    "区及同级区",
+    "Districts & equivalents"
+  ],
+  "UM": [
+    "岛屿分区",
+    "Islands"
+  ],
+  "US": [
+    "县及同级区",
+    "Counties & equivalents"
+  ],
+  "UY": [
+    "省",
+    "Departments"
+  ],
+  "UZ": [
+    "地区及同级区",
+    "Regions & equivalents"
+  ],
+  "VA": [
+    "全境",
+    "Entire territory"
+  ],
+  "VC": [
+    "教区",
+    "Parishes"
+  ],
+  "VE": [
+    "州及同级区",
+    "States & equivalents"
+  ],
+  "VG": [
+    "全境",
+    "Entire territory"
+  ],
+  "VI": [
+    "岛屿分区",
+    "Islands"
+  ],
+  "VN": [
+    "省及直辖市",
+    "Provinces & cities"
+  ],
+  "VU": [
+    "省",
+    "Provinces"
+  ],
+  "WF": [
+    "王国",
+    "Kingdoms"
+  ],
+  "WS": [
+    "区",
+    "Districts"
+  ],
+  "XK": [
+    "区",
+    "Districts"
+  ],
+  "YE": [
+    "省",
+    "Governorates"
+  ],
+  "ZA": [
+    "区及大都市自治市",
+    "Districts & metros"
+  ],
+  "ZM": [
+    "省",
+    "Provinces"
+  ],
+  "ZW": [
+    "省及同级区",
+    "Provinces & equivalents"
+  ]
+}
